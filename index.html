@@ -1,53 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Скачать Автокликер</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #121212;
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .card {
-            background-color: #1e1e1e;
-            padding: 40px;
-            border-radius: 16px;
-            text-align: center;
-            max-width: 420px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-        }
-        h1 { margin-top: 0; font-size: 28px; }
-        p { color: #b0b0b0; line-height: 1.5; margin-bottom: 30px; }
-        .btn {
-            display: inline-block;
-            background-color: #00c853;
-            color: #000000;
-            font-weight: bold;
-            font-size: 18px;
-            padding: 15px 32px;
-            border-radius: 10px;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-        .btn:hover { background-color: #00e676; }
-        .info { margin-top: 20px; font-size: 13px; color: #757575; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21150f">
+<title>Cookie Empire</title>
+<style>
+:root{color-scheme:dark;--bg:#21150f;--panel:#38251b;--panel2:#493326;--gold:#f3d19a;--muted:#c5a58b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4e4cf;font-family:Georgia,serif}
+header{padding:12px;background:#30221b;border-bottom:2px solid #795238;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:21px;margin:0;color:#f0d7b6;letter-spacing:1px}small{color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(180px,1fr) minmax(260px,1.5fr) minmax(170px,1fr);gap:5px;padding:5px;max-width:1200px;margin:auto}
+.panel{background:var(--panel);padding:9px;border:1px solid #70503a;min-width:0}
+.center{background:#30231b}.stat{text-align:center;background:var(--panel2);padding:7px;margin:5px 0;border-radius:5px}
+.bigcookie{width:min(100%,260px);display:block;margin:10px auto;cursor:pointer;filter:drop-shadow(0 8px 7px #100905)}
+.bigcookie:active{transform:scale(.97)}
+button{border:1px solid #a4774d;background:linear-gradient(#9b7049,#68452e);color:#fff0d9;padding:8px 9px;border-radius:4px;font-weight:bold;cursor:pointer}
+button:active{filter:brightness(1.2)}.buy{width:100%;margin-top:5px}
+.building{background:#796b58;color:#fff0d9;padding:7px;margin:6px 0;border:1px solid #a18b6e;border-radius:3px}
+.building small{color:#d8e6a5}.building b{display:block}
+.lane{height:74px;margin:7px 0;position:relative;overflow:hidden;border:2px solid #76543b;background:linear-gradient(#a7c8d1 0 42%,#7ba85a 42% 72%,#806044 72%);display:flex;align-items:end;gap:3px;padding:3px}
+.sprite{width:27px;height:48px;flex:0 0 27px;position:relative;filter:drop-shadow(1px 2px 1px #21150f)}
+.sprite:before{content:"";position:absolute;top:2px;left:5px;width:13px;height:13px;border-radius:50%;background:#dfb48d;border:2px solid #73513b}
+.sprite:after{content:"";position:absolute;top:17px;left:3px;width:17px;height:23px;background:#a65d50;border:2px solid #56382a}
+.lane.farm{background:linear-gradient(#a8d1e4 0 43%,#83b75a 43% 72%,#8d6943 72%)}
+.lane.mine{background:linear-gradient(#83715e 0 50%,#564638 50% 100%)}
+.lane.factory{background:linear-gradient(#b96540 0 55%,#39452d 55%)}
+.lane.bank{background:linear-gradient(#655c4c 0 65%,#383027 65%)}
+.lane.temple{background:linear-gradient(#443b35 0 65%,#29251f 65%)}
+.lane.magic{background:linear-gradient(#35465c 0 65%,#242c3a 65%)}
+.lane.portal{background:linear-gradient(#365d4d 0 65%,#20352d 65%)}
+.lane.farm .sprite:after{background:#9a6037}.lane.mine .sprite:after{background:#77563e}.lane.factory .sprite:after{background:#80513a}.lane.bank .sprite:after{background:#b09a6b}.lane.temple .sprite:after{background:#837052}.lane.magic .sprite:after{background:#655477}.lane.portal .sprite:after{background:#4a8d8a}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.tabs button{flex:1;font-size:12px}
+#message{font-size:12px;color:#f3c985;min-height:18px;text-align:center}
+@media(max-width:720px){main{grid-template-columns:1fr 1fr}.left{grid-column:1}.right{grid-column:2;grid-row:1 / span 2}.center{grid-column:1;grid-row:2}.lane{height:55px}.sprite{transform:scale(.8);transform-origin:bottom}}
+@media(max-width:430px){main{grid-template-columns:1fr}.left,.center,.right{grid-column:1;grid-row:auto}.bigcookie{width:190px}.right{display:block}}
+
+/* Enhanced illustrated game skin */
+body{background:radial-gradient(ellipse at 50% 0%,#59402b 0,#21150f 58%);background-attachment:fixed}
+header{background:linear-gradient(#493222,#241710);border:3px ridge #9b7049;box-shadow:0 4px 14px #100905;position:relative}
+header:after{content:"✦  ✦  ✦";position:absolute;right:120px;top:15px;color:#c79b61;opacity:.5;letter-spacing:9px;font-size:12px;pointer-events:none}
+.panel{background:linear-gradient(135deg,#503725,#2d1d14 70%);border:4px ridge #9a704a;box-shadow:inset 0 0 0 2px #24150e,0 5px 12px #100905}
+.center{background:linear-gradient(#39271b,#25180f)}
+.stat{background:linear-gradient(#62452e,#392518);border:2px inset #8e6745;box-shadow:inset 0 2px 8px #21140e}
+button{background:linear-gradient(#c0915b,#825332 48%,#57351f);border:2px outset #c49a68;box-shadow:0 2px 3px #160d08;text-shadow:1px 1px #3b2415}
+button:hover{filter:brightness(1.13)}
+.building{background:linear-gradient(100deg,#91785b,#51402e);border:2px ridge #b18b5c;box-shadow:inset 0 0 12px #332316,0 2px 4px #160e09}
+.lane{height:88px;border:4px ridge #9b7049;box-shadow:inset 0 0 10px #20150f,0 3px 5px #120b07;gap:4px;background-image:linear-gradient(#a9d8ec 0 40%,#83b85b 40% 73%,#775035 73%);}
+.lane:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 28px,#ffffff0a 29px 30px),linear-gradient(180deg,#ffffff22,transparent 55%)}
+.lane:after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(90deg,#654027 0 18px,#805333 18px 36px);border-top:2px solid #b18a57}
+.sprite{z-index:1;transform-origin:bottom;animation:bob 3s ease-in-out infinite}
+.sprite:nth-child(2n){animation-delay:-1s}.sprite:nth-child(3n){animation-delay:-2s}
+.sprite:before{top:0;left:7px;width:13px;height:13px;background:radial-gradient(circle at 35% 30%,#f2d5a8,#a9784d 75%);border:2px solid #60402b;box-shadow:inset -2px -2px 2px #51301f}
+.sprite:after{top:15px;left:3px;width:22px;height:27px;background:linear-gradient(90deg,#563728,#b16b50 45%,#6b3b2b);border:2px solid #50301f;border-radius:5px 5px 2px 2px;box-shadow:inset 0 3px 2px #e2a77a55}
+.sprite.grandma:after{background:linear-gradient(90deg,#694a72,#c38a9a 50%,#694a72)}
+.sprite.farm:before{background:radial-gradient(circle at 40% 30%,#b5df8b,#507b37)}.sprite.farm:after{background:linear-gradient(90deg,#4b7134,#8caf50,#4b7134)}
+.sprite.mine:before{background:radial-gradient(circle at 40% 30%,#d1bda0,#625344)}.sprite.mine:after{background:linear-gradient(90deg,#4a4036,#9b8060,#49372b);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.sprite.factory:before{border-radius:3px;background:#d1a26d}.sprite.factory:after{background:linear-gradient(90deg,#51382a,#9b5b39,#51382a);border-radius:2px}
+.sprite.bank:before{background:#e2c99b}.sprite.bank:after{background:linear-gradient(90deg,#a18a61,#e0c58e,#92754f);border-radius:2px}
+.sprite.temple:after{background:linear-gradient(90deg,#76664c,#c3ad7d,#76664c);clip-path:polygon(0 20%,50% 0,100% 20%,90% 100%,10% 100%)}
+.sprite.magic:before{background:#b4a1db}.sprite.magic:after{background:linear-gradient(90deg,#44375f,#8c70b6,#44375f);clip-path:polygon(50% 0,100% 35%,85% 100%,15% 100%,0 35%)}
+.sprite.portal:before{background:#83d9d4}.sprite.portal:after{background:radial-gradient(ellipse,#83e4df 0 20%,#316b6c 45%,#263d3d 70%);border-radius:50%;border:3px solid #b6a06b}
+.bigcookie{filter:drop-shadow(0 10px 8px #100905) drop-shadow(0 0 9px #b67a3e55);transition:transform .12s}
+.bigcookie:hover{filter:drop-shadow(0 10px 9px #100905) drop-shadow(0 0 15px #e9b86c88)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:720px){.lane{height:70px}.sprite{transform:scale(.88);transform-origin:bottom}}
+
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#21150f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cookie Empire">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
 </head>
 <body>
-    <div class="card">
-        <h1>Автокликер v1.0</h1>
-        <p>Быстрый и удобный кликер для Windows. Простая настройка, прокачка и никаких лишних окон.</p>
-        <!-- Укажите точное имя вашего файла в атрибуте href -->
-        <a href="https://github.com/fionovvovan-star/clicker/releases/latest/download/vovanclicker.zip" class="btn">Скачать для Windows</a>
-        <div class="info">Версия 1.0 • Бесплатно • Windows 10/11</div>
-    </div>
-</body>
-</html>
+<header><div><h1>🍪 COOKIE EMPIRE</h1><small>ПЕКАРНЯ КОРОЛЕВСТВА</small></div><button id="save">Сохранить</button></header>
+<main>
+<section class="panel left">
+<h3 style="text-align:center;margin:3px">МОЯ ПЕКАРНЯ</h3>
+<div class="stat"><small>Печенек</small><div id="cookies" style="font-size:25px;color:#ffe0a6">0</div><small>Всего заработано: <span id="total">0</span></small></div>
+<svg id="cookie" class="bigcookie" viewBox="0 0 220 220" role="button" aria-label="Кликнуть по печеньке">
+<defs><radialGradient id="dough" cx="32%" cy="25%"><stop stop-color="#f5d49a"/><stop offset=".5" stop-color="#c58b4f"/><stop offset="1" stop-color="#794122"/></radialGradient></defs>
+<circle cx="110" cy="111" r="103" fill="#120b08"/><circle cx="110" cy="105" r="96" fill="#57321d" stroke="#a56a3e" stroke-width="5"/><circle cx="110" cy="99" r="91" fill="url(#dough)" stroke="#e5b777" stroke-width="3"/>
+<g fill="#492417" stroke="#764128" stroke-width="2">
+<ellipse cx="65" cy="48" rx="11" ry="8"/><ellipse cx="120" cy="33" rx="10" ry="8"/><ellipse cx="163" cy="58" rx="12" ry="9"/><ellipse cx="44" cy="102" rx="9" ry="7"/><ellipse cx="95" cy="93" rx="12" ry="9"/><ellipse cx="144" cy="105" rx="10" ry="8"/><ellipse cx="69" cy="145" rx="12" ry="9"/><ellipse cx="117" cy="153" rx="9" ry="7"/><ellipse cx="169" cy="147" rx="11" ry="8"/><ellipse cx="105" cy="65" rx="6" ry="5"/><ellipse cx="55" cy="69" rx="6" ry="5"/><ellipse cx="142" cy="48" rx="6" ry="5"/><ellipse cx="87" cy="178" rx="6" ry="5"/><ellipse cx="152" cy="178" rx="6" ry="5"/>
+</g><path d="M47 58Q65 32 91 33" stroke="#ffe0b0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>
+</svg>
+<div style="text-align:center"><b>НАЖМИ НА ПЕЧЕНЬКУ</b><div class="stat">Сила клика: <b id="power">1</b><br>Доход: <b id="income">0</b> / сек.</div><div id="message">Пекарня работает!</div></div>
+</section>
+<section class="panel center">
+<h3 style="margin:3px">ПРОИЗВОДСТВО</h3>
+<div id="lanes"></div>
+<div class="tabs"><button data-tab="upgrades">Улучшения</button><button data-tab="stats">Статистика</button></div>
+<div id="extra"></div>
+</section>
+<section class="panel right">
+<h2 style="margin:3px;text-align:center">STORE</h2><hr style="border-color:#795238">
+<div id="store"></div>
+</section>
+</main>
+<script>
+const names=['Бабушка','Ферма','Шахта','Фабрика','Банк','Храм','Башня мага','Портал'];
+const base=[50,200,800,3000,10000,50000,250000,1000000], rates=[1,4,12,40,120,400,1200,5000];
+const classes=['grandma','farm','mine','factory','bank','temple','magic','portal'];
+let s={cookies:250,total:250,power:1,counts:[1,0,0,0,0,0,0,0],clickLevel:0,upgrades:0};
+const $=id=>document.getElementById(id), fmt=n=>Math.floor(n).toLocaleString('ru-RU');
+function income(){return s.counts.reduce((a,n,i)=>a+n*rates[i],0)}
+function cost(i){return Math.floor(base[i]*Math.pow(1.15,s.counts[i]))}
+function msg(t){$('message').textContent=t}
+function render(){
+ $('cookies').textContent=fmt(s.cookies);$('total').textContent=fmt(s.total);$('power').textContent=s.power;$('income').textContent=fmt(income());
+ $('store').innerHTML=names.map((n,i)=>`<div class="building"><b>${n}</b><small>${fmt(rates[i])} печ./сек. · Есть: ${s.counts[i]}</small><div style="font-size:12px;margin-top:4px">${fmt(cost(i))} печенек</div><button class="buy" onclick="buy(${i})">Купить</button></div>`).join('');
+ $('lanes').innerHTML=names.map((n,i)=>`<div class="lane ${classes[i]}" title="${n}: ${s.counts[i]}">${Array.from({length:Math.min(13,Math.max(3,s.counts[i]))},()=>'<span class="sprite '+classes[i]+'"></span>').join('')}</div><small>${n.toUpperCase()} · ${s.counts[i]}</small>`).join('');
+}
+function buy(i){let c=cost(i);if(s.cookies<c){msg('Недостаточно печенек!');return}s.cookies-=c;s.counts[i]++;msg('Куплено: '+names[i]);render()}
+$('cookie').addEventListener('click',()=>{s.cookies+=s.power;s.total+=s.power;msg('+'+s.power+' печенек');render()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.tab==='upgrades'){$('extra').innerHTML=`<div class="building"><b>Усиленный щелчок</b><small>+1 печенька за клик · Уровень ${s.clickLevel}</small><p>Цена: ${fmt(100*Math.pow(2,s.clickLevel))}</p><button onclick="upgradeClick()">Улучшить</button></div><div class="building"><b>Сладкое производство</b><small>+25% ко всем зданиям</small><p>Цена: 1000 печенек</p><button onclick="upgradeAll()">Улучшить</button></div>`}
+ else $('extra').innerHTML=`<div class="building">Всего заработано: ${fmt(s.total)}<br>Зданий: ${s.counts.reduce((a,b)=>a+b,0)}<br>Сила клика: ${s.power}</div>`;
+});
+function upgradeClick(){let c=100*Math.pow(2,s.clickLevel);if(s.cookies<c){msg('Недостаточно печенек!');return}s.cookies-=c;s.clickLevel++;s.power++;msg('Сила клика увеличена!');render();document.querySelector('[data-tab="upgrades"]').click()}
+function upgradeAll(){if(s.cookies<1000){msg('Нужно 1000 печенек!');return}s.cookies-=1000;s.upgrades++;rates.forEach((v,i)=>rates[i]=Math.round(v*1.25));msg('Производство усилено!');render()}
+$('save').onclick=()=>{localStorage.setItem('cookieEmpireSave',JSON.stringify(s));msg('Игра сохранена на устройстве!')};
+const old=localStorage.getItem('cookieEmpireSave');if(old){try{s={...s,...JSON.parse(old)}}catch(e){}}
+setInterval(()=>{let n=income();s.cookies+=n;s.total+=n;render()},1000);
+render();
+</script>
 
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW:", err));
+  });
+}
+</script>
+
+</body></html>
